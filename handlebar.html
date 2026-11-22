@@ -20,7 +20,7 @@
 body{font-family:U,system-ui,sans-serif;color:var(--ink);background:radial-gradient(80% 60% at 70% 0%,#fff,transparent 70%),#ECECEA;padding:28px max(16px,env(safe-area-inset-left)) 40px;-webkit-font-smoothing:antialiased}
 .wrap{max-width:1320px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:36px;align-items:start}
 .head{grid-column:1/-1;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
-.head h1{font-size:34px;font-weight:700;letter-spacing:-.02em}.head p{color:var(--mut);font-size:15px;line-height:1.5;max-width:62ch;margin-top:6px}
+.head h1{font-size:42px;font-weight:400;letter-spacing:-.01em}.head p{color:var(--mut);font-size:15px;line-height:1.5;max-width:62ch;margin-top:6px}
 .chips{display:flex;gap:8px;flex-wrap:wrap}
 .chip{border:1px solid rgba(255,255,255,.9);background:linear-gradient(140deg,rgba(255,255,255,.9),rgba(255,255,255,.5));box-shadow:0 8px 20px -10px rgba(0,0,0,.25),inset 0 1px 0 #fff;border-radius:14px;padding:10px 14px;font:600 13.5px U;cursor:pointer;color:var(--ink)}
 .chip[aria-pressed="true"]{background:linear-gradient(135deg,#4A4D52,#111214);color:#fff;border-color:#111}
@@ -122,12 +122,21 @@ body{font-family:U,system-ui,sans-serif;color:var(--ink);background:radial-gradi
 .pbar.run i{animation:pbar var(--t,4s) linear forwards}
 @keyframes pbar{to{width:100%}}
 @media (prefers-reduced-motion:reduce){.D *,.D.enter *{animation:none!important;transition:none!important}}
+.hlogo{display:block;width:150px;color:inherit;text-decoration:none;line-height:0}.hlogo svg{width:100%;height:auto;display:block}.head .hlogo{margin-bottom:18px}
 </style>
 
 <svg width="0" height="0" style="position:absolute"><defs><clipPath id="shield"><path d="M253.8,9.6 Q278.0,0.0 304.0,0.0 L896.0,0.0 Q922.0,0.0 946.2,9.6 L1165.0,96.7 Q1191.0,107.0 1192.5,135.0 L1198.4,250.0 Q1200.0,280.0 1178.0,300.4 L963.9,498.9 Q939.0,522.0 905.0,522.0 L295.0,522.0 Q261.0,522.0 236.1,498.9 L22.0,300.4 Q0.0,280.0 1.6,250.0 L7.5,135.0 Q9.0,107.0 35.0,96.7 Z"/></clipPath></defs></svg>
 <div class="wrap">
  <header class="head">
-  <div><h1>Vodoca display</h1><p>One hero per moment. Where to go on the left, how fast in the centre, who is calling on the right only when it matters, and the battery as a line of light along the edge. Switch on the wireframe to see the grid under each screen.</p></div>
+  <div><a class="hlogo" href="index.html" aria-label="Vodoca, all prototypes"><svg class="vlogo" xmlns="http://www.w3.org/2000/svg" aria-label="Vodoca" role="img" viewBox="150 122 1180 140"><defs><clipPath id="vband"><rect x="0" y="122" width="1500" height="140"/></clipPath></defs>
+<g fill="none" stroke="currentColor" stroke-width="18" clip-path="url(#vband)" stroke-linejoin="miter" stroke-miterlimit="10">
+<path d="M161,104 L242,257 L326,104"/>
+<rect x="369" y="131" width="147" height="122" rx="26"/>
+<path d="M565,131 H670 Q702,131 702,163 V221 Q702,253 670,253 H565"/>
+<rect x="774" y="131" width="142" height="122" rx="26"/>
+<path d="M1115,131 H1006 Q974,131 974,163 V221 Q974,253 1006,253 H1115"/>
+<path d="M1146,280 L1236,113 L1325,280"/>
+</g></svg></a><h1>Handlebar display</h1><p>One hero per moment. Where to go on the left, how fast in the centre, who is calling on the right only when it matters, and the battery as a line of light along the edge. Switch on the wireframe to see the grid under each screen.</p></div>
   <div class="chips"><button class="chip play" id="playBtn" aria-pressed="false"></button><button class="chip" id="wfBtn" aria-pressed="false">Wireframe</button><button class="chip" id="nightBtn" aria-pressed="false">Night</button><button class="chip" id="nextBtn">Next →</button><a class="chip" href="app.html" style="text-decoration:none">Phone app ↗</a><a class="chip" href="index.html" style="text-decoration:none">All prototypes</a></div>
  </header>
  <main>
