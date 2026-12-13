@@ -136,7 +136,7 @@ body{font-family:U,system-ui,sans-serif;color:var(--ink);background:radial-gradi
 <rect x="774" y="131" width="142" height="122" rx="26"/>
 <path d="M1115,131 H1006 Q974,131 974,163 V221 Q974,253 1006,253 H1115"/>
 <path d="M1146,280 L1236,113 L1325,280"/>
-</g></svg></a><h1>Handlebar display</h1><p>One hero per moment. Where to go on the left, how fast in the centre, who is calling on the right only when it matters, and the battery as a line of light along the edge. Switch on the wireframe to see the grid under each screen.</p></div>
+</g></svg></a><h1>Handlebar display</h1><p>One hero per moment. Where to go on the left, how fast in the center, who is calling on the right only when it matters, and the battery as a line of light along the edge. Switch on the wireframe to see the grid under each screen.</p></div>
   <div class="chips"><button class="chip play" id="playBtn" aria-pressed="false"></button><button class="chip" id="wfBtn" aria-pressed="false">Wireframe</button><button class="chip" id="nightBtn" aria-pressed="false">Night</button><button class="chip" id="nextBtn">Next →</button><a class="chip" href="app.html" style="text-decoration:none">Phone app ↗</a><a class="chip" href="index.html" style="text-decoration:none">All prototypes</a></div>
  </header>
  <main>
@@ -173,7 +173,7 @@ const LOGO=`<svg class="vlogo" xmlns="http://www.w3.org/2000/svg" aria-label="Vo
 </g></svg>`;
 const VAR={arrow:true,arc:false,batt:false,divider:false,mode:false};
 const km=p=>Math.round(p*31/68);
-/* three display slots from the hand sketch: wings L (0–284) and R (916–1200), centre 296–904 */
+/* three display slots from the hand sketch: wings L (0–284) and R (916–1200), center 296–904 */
 const PANELS=`<div class="pn pL"></div><div class="pn pC"></div><div class="pn pR"></div>`;
 const EDGE='M300,510 H900';
 function battBlock(p,red){let sg='';const n=Math.round(p/10);for(let i=0;i<10;i++)sg+=`<i style="flex:1;border-radius:2px;background:${i<n?(red?'#FF4A3D':'#E6E7E8'):'#26282B'}"></i>`;
@@ -244,7 +244,7 @@ const RW=(h,top=186)=>`<div class="a wing" style="left:924px;width:252px;top:${t
 const status=(t,quiet=true)=>VAR.mode?rcap('Mode')+RW(`<div style="font-size:46px;font-weight:600;letter-spacing:.06em">ECO</div><div class="st" style="margin-top:8px">Ride focus on</div><div style="display:flex;gap:6px;margin-top:16px"><i style="width:26px;height:4px;border-radius:2px;background:#fff"></i><i style="width:26px;height:4px;border-radius:2px;background:#2A2C30"></i><i style="width:26px;height:4px;border-radius:2px;background:#2A2C30"></i></div>`):rcap('Ride focus')+RW(`<div class="mid" style="font-size:54px;color:var(--g1)">${t}</div><div style="width:22px;height:22px;margin-top:12px;opacity:.7">${ic.moon}</div>`);
 function person(ini,name,what){return `<div class="glowR"></div>`+RW(`<div class="mono pulseP" style="width:88px;height:88px;font-size:38px;box-shadow:0 0 0 9px rgba(255,255,255,.05),0 0 0 19px rgba(255,255,255,.025),0 0 40px rgba(255,255,255,.12)">${ini}</div><div style="font-size:36px;font-weight:600;letter-spacing:-.01em;margin-top:14px">${name}</div><div class="st" style="margin-top:6px">${what}</div>`)}
 const SC=[
- {id:'wire',t:'Wireframe',d:'Three slots from the hand sketch: where on the left wing, how fast in the centre, who on the right wing. Battery along the bottom edge.',f:()=>`
+ {id:'wire',t:'Wireframe',d:'Three slots from the hand sketch: where on the left wing, how fast in the center, who on the right wing. Battery along the bottom edge.',f:()=>`
   <div class="a wfb" style="left:90px;top:150px;width:120px;height:14px"></div><div class="a wfb" style="left:70px;top:184px;width:160px;height:56px"></div><div class="a wfb" style="left:95px;top:254px;width:110px;height:14px"></div>
   <div class="a wfb dsh" style="left:108px;top:300px;width:84px;height:110px;border-radius:6px"></div>
   <div class="a wfb" style="left:530px;top:110px;width:140px;height:14px;opacity:0"></div>
@@ -267,7 +267,7 @@ const SC=[
   ${rcap('Vehicle')}${RW(`<div class="mono" style="width:76px;height:76px"><span style="width:32px;height:32px;display:block">${ic.lock}</span></div><div style="font-size:26px;font-weight:600;margin-top:14px">Locked</div><div class="st" style="margin-top:4px">Hold ● to unlock</div>`)}${edge(68)}`},
  {id:'route',t:'Route arrives',d:'Sent from the phone: destination on the road, speed 0.',f:()=>`
   ${road('flag',['8.6','km','Campus · 26 min'],'Route')}${speed(0,'km/h',200,['Campus','08:38',0])}${status('08:12')}${edge(68)}`},
- {id:'ride',t:'Navigate',d:'Next turn on the left wing, speed in the centre. The right wing stays dark: nothing to read.',f:()=>`
+ {id:'ride',t:'Navigate',d:'Next turn on the left wing, speed in the center. The right wing stays dark: nothing to read.',f:()=>`
   ${road('right',['200','m','Station Rd'])}${speed(24,'km/h',200,['Campus','08:38',.08])}${status('08:14')}${edge(67)}`},
  {id:'turn',t:'Turn now',d:'Close to the turn the arrow grows and glows; the distance counts down.',f:()=>`
   ${road('nowleft',['30','m','Turn left'])}${speed(18,'km/h',200,['Campus','08:38',.1])}${status('08:15')}${edge(67)}`},
@@ -275,7 +275,7 @@ const SC=[
   ${road('straight',['2.4','km','Straight on'])}${speed(25,'km/h',200,['Campus','08:38',.38])}${rcap('Calling')}${person('W','Work','Call held')}${edge(65)}`},
  {id:'message',t:'Message arrives',d:'Who, not what. The text waits for the stop.',f:()=>`
   ${road('left',['400','m','Park Ave'])}${speed(23,'km/h',200,['Campus','08:38',.62])}${rcap('Message')}${person('M','Mama','At the stop')}${edge(63)}`},
- {id:'stop',t:'Stopped',d:'Speed 0: the message opens in the centre. + / − scroll, ↩ clears.',f:(st)=>{const M=[['M','Mama · 08:27','“Don’t forget the milk!”'],['W','Work · 08:20','Missed call']];const k=st.mi%2;return `
+ {id:'stop',t:'Stopped',d:'Speed 0: the message opens in the center. + / − scroll, ↩ clears.',f:(st)=>{const M=[['M','Mama · 08:27','“Don’t forget the milk!”'],['W','Work · 08:20','Missed call']];const k=st.mi%2;return `
   ${road('flag',['2.1','km','7 min to Campus'],'Campus')}
   <div class="a" style="left:316px;width:568px;top:120px;text-align:center"><div class="cap2">While riding · ${k+1}/2</div><div style="display:flex;align-items:center;justify-content:center;gap:14px;margin-top:26px"><div class="mono" style="width:54px;height:54px;font-size:24px">${M[k][0]}</div><span style="font-size:24px;font-weight:600">${M[k][1]}</span></div><div style="font-size:44px;font-weight:400;letter-spacing:-.02em;line-height:1.15;margin-top:22px">${M[k][2]}</div></div>
   ${rcap('Speed')}${RW(`<div class="hero" style="font-size:110px;color:var(--g1)">0</div><div class="cap2" style="margin-top:14px">km/h</div>`,186)}${edge(61)}`}},
