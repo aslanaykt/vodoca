@@ -270,7 +270,7 @@ const SC=[
  {id:'ride',t:'Navigate',d:'Next turn on the left wing, speed in the center. The right wing stays dark: nothing to read.',f:()=>`
   ${road('right',['200','m','Station Rd'])}${speed(24,'km/h',200,['Campus','08:38',.08])}${status('08:14')}${edge(67)}`},
  {id:'turn',t:'Turn now',d:'Close to the turn the arrow grows and glows; the distance counts down.',f:()=>`
-  ${road('nowleft',['30','m','Turn left'])}${speed(18,'km/h',200,['Campus','08:38',.1])}${status('08:15')}${edge(67)}`},
+  ${road('now',['30','m','Station Rd'])}${speed(18,'km/h',200,['Campus','08:38',.1])}${status('08:15')}${edge(67)}`},
  {id:'call',t:'Call while riding',d:'Someone calls: a name appears on the right wing. Ride focus holds it.',f:()=>`
   ${road('straight',['2.4','km','Straight on'])}${speed(25,'km/h',200,['Campus','08:38',.38])}${rcap('Calling')}${person('W','Work','Call held')}${edge(65)}`},
  {id:'message',t:'Message arrives',d:'Who, not what. The text waits for the stop.',f:()=>`

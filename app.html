@@ -1587,7 +1587,7 @@ const scr=document.querySelector(".scr");
 function applyTheme(){scr.classList.toggle("liquid",S.style==="liquid");document.querySelectorAll("#styleSeg button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.style===S.style));const dark=S.theme==="night"||(S.theme==="auto"&&new Date().getHours()>=19||S.theme==="auto"&&new Date().getHours()<7);scr.classList.toggle("dark",dark);const hm=document.getElementById("hbMode");if(hm)hm.textContent="One display · "+(dark?"Night":"Day");
  document.querySelectorAll("#themeSeg button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.theme===S.theme));
  document.getElementById("themeNote").textContent=S.theme==="auto"?"Switches with sunset and sunrise. Now: "+(dark?"Night":"Day")+".":"App and handlebar share the same mode.";
- const st=document.getElementById("status");st.classList.toggle("light",(dark&&cur!=="splash")||NIGHT.has(cur));st.classList.toggle("onsplash",cur==="splash");if(typeof mapsTheme==="function")mapsTheme();}
+ const st=document.getElementById("status");st.classList.toggle("light",(dark&&cur!=="splash")||NIGHT.has(cur));st.classList.toggle("onsplash",cur==="splash");st.firstElementChild.style.visibility=cur==="riding"?"hidden":"";if(typeof mapsTheme==="function")mapsTheme();}
 function applySet(){
  document.querySelectorAll("[data-set]").forEach(t=>t.setAttribute("aria-pressed",!!S[t.dataset.set]));
  document.getElementById("rfNote").textContent=S.focus?"Calls wait until you stop":"Calls ring through on the handlebar";
@@ -1712,7 +1712,7 @@ document.addEventListener("scroll",e=>{const v=e.target;if(!v.classList||!v.clas
 let cur="splash";
 function go(id){if(location.hash.slice(1)!==id)location.hash=id;else show(id);}
 document.addEventListener("click",e=>{
-  const t=e.target.closest("[data-go]");if(t){go(t.dataset.go);return;}
+  const t=e.target.closest("[data-go]");if(t){if(t.dataset.go==="pair"&&t.closest("#flow")&&!S.bt){S.bt=true;save();}go(t.dataset.go);return;}
   const tg=e.target.closest(".toggle");if(tg){const k=tg.dataset.set;if(k){S[k]=!S[k];save();applySet();
      if(k==="remember")toast(S.remember?"Vodoca remembered":"Vodoca not remembered",S.remember?"It connects by itself when you are near":"You will confirm a code each time","icBt");
      if(k==="lockrem"&&S.lockrem)toast("Lock reminder on","Your phone buzzes if you walk 10 m away unlocked");
