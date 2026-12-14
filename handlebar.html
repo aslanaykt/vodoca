@@ -15,7 +15,7 @@
 /* Vodoca handlebar display v2 — one shield-shaped display, six zones.
    Grid (design px, 1200×522): zones L 0–290 · C 290–910 · R 910–1200, from the hand sketch: top row 0–330 = A nav | B speed | C phone; bottom row 330–504 = D range | E battery | F status.
    Type: primary 150 · secondary 52 · value 30 · label 17 caps. Colour: white, greys; red only for warnings. */
-:root{--w:#F4F4F4;--g1:#9A9DA2;--g2:#5C5F64;--g3:#26282B;--red:#FF4A3D;--ink:#141517;--mut:#6B6E74}
+:root{--w:#F4F4F4;--g1:#9A9DA2;--g2:#84878D;--g3:#26282B;--red:#FF4A3D;--ink:#141517;--mut:#5E6167}
 *{box-sizing:border-box;margin:0}
 body{font-family:U,system-ui,sans-serif;color:var(--ink);background:radial-gradient(80% 60% at 70% 0%,#fff,transparent 70%),#ECECEA;padding:28px max(16px,env(safe-area-inset-left)) 40px;-webkit-font-smoothing:antialiased}
 .wrap{max-width:1320px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:36px;align-items:start}
@@ -29,7 +29,7 @@ body{font-family:U,system-ui,sans-serif;color:var(--ink);background:radial-gradi
 .pod>svg{position:absolute;inset:0;width:100%;height:100%}
 #disp{position:absolute;left:0;top:0;width:1200px;height:522px;transform-origin:0 0}
 .hot{position:absolute;border:0;border-radius:18px;background:transparent;cursor:pointer}.hot:hover{background:rgba(255,255,255,.07)}
-.cap{display:flex;justify-content:space-between;color:#6B6E74;font-size:13px;margin-top:16px;padding:0 6px;flex-wrap:wrap;gap:8px;align-items:center}.cap b{color:#141517}
+.cap{display:flex;justify-content:space-between;color:#5E6167;font-size:13px;margin-top:16px;padding:0 6px;flex-wrap:wrap;gap:8px;align-items:center}.cap b{color:#141517}
 .keys{display:flex;gap:16px;flex-wrap:wrap;align-items:center}.keys>span{display:inline-flex;align-items:center;gap:6px}
 .kb{font:700 13px U;width:30px;height:30px;border-radius:50%;border:1px solid rgba(20,21,23,.14);background:#fff;box-shadow:0 4px 10px -6px rgba(0,0,0,.3);color:#141517;cursor:pointer;display:inline-grid;place-items:center;padding:0;transition:background .15s,transform .15s}.kb:hover{background:#F2F2F0}.kb:active{transform:scale(.92)}.keys kbd{font:700 11px U;border:1px solid #3A3D42;border-radius:6px;padding:2px 6px;color:#D7D9DC;margin-right:4px}
 .side h2{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin:0 0 8px 12px}
@@ -37,7 +37,7 @@ body{font-family:U,system-ui,sans-serif;color:var(--ink);background:radial-gradi
 .list button{display:grid;grid-template-columns:28px 1fr;gap:8px;text-align:left;border:0;background:transparent;border-radius:14px;padding:10px 12px;font:inherit;color:inherit;cursor:pointer}
 .list button:hover{background:rgba(0,0,0,.05)}
 .list button.on{background:linear-gradient(140deg,rgba(255,255,255,.95),rgba(255,255,255,.55));box-shadow:0 8px 20px -12px rgba(0,0,0,.3),inset 0 1px 0 #fff}
-.list .n{font-size:12px;font-weight:700;color:#8C9097;padding-top:2px}.list b{display:block;font-size:14.5px}.list small{display:block;font-size:12.5px;color:var(--mut);line-height:1.4;margin-top:2px}
+.list .n{font-size:12px;font-weight:700;color:#62666D;padding-top:2px}.list b{display:block;font-size:14.5px}.list small{display:block;font-size:12.5px;color:var(--mut);line-height:1.4;margin-top:2px}
 .ctx{display:none!important;margin-top:22px;border-radius:28px;overflow:hidden;position:relative;box-shadow:0 30px 60px -30px rgba(0,0,0,.5)}
 .ctx img{display:block;width:100%}
 #ctxw{position:absolute;inset:0}
@@ -122,7 +122,7 @@ body{font-family:U,system-ui,sans-serif;color:var(--ink);background:radial-gradi
 .pbar.run i{animation:pbar var(--t,4s) linear forwards}
 @keyframes pbar{to{width:100%}}
 @media (prefers-reduced-motion:reduce){.D *,.D.enter *{animation:none!important;transition:none!important}}
-.hlogo{display:block;width:150px;color:inherit;text-decoration:none;line-height:0}.hlogo svg{width:100%;height:auto;display:block}.head .hlogo{margin-bottom:18px}
+.hlogo{display:block;width:150px;color:inherit;text-decoration:none;line-height:0}.hlogo svg{width:100%;height:auto;display:block}.head .hlogo{margin-bottom:15px;padding:3px 0;margin-top:-3px}
 </style>
 
 <svg width="0" height="0" style="position:absolute"><defs><clipPath id="shield"><path d="M253.8,9.6 Q278.0,0.0 304.0,0.0 L896.0,0.0 Q922.0,0.0 946.2,9.6 L1165.0,96.7 Q1191.0,107.0 1192.5,135.0 L1198.4,250.0 Q1200.0,280.0 1178.0,300.4 L963.9,498.9 Q939.0,522.0 905.0,522.0 L295.0,522.0 Q261.0,522.0 236.1,498.9 L22.0,300.4 Q0.0,280.0 1.6,250.0 L7.5,135.0 Q9.0,107.0 35.0,96.7 Z"/></clipPath></defs></svg>
