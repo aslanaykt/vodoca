@@ -1164,6 +1164,17 @@ svg.leaflet-image-layer.leaflet-interactive path {
 @media (prefers-reduced-motion:reduce){.view.enter *,.view.enter>*{animation:none!important}.pill .dot{animation:none}}
 .hlogo{display:block;width:150px;color:inherit;text-decoration:none;line-height:0}.hlogo svg{width:100%;height:auto;display:block}.head{position:relative}.head .hlogo{margin-bottom:11px;padding:3px 0;margin-top:-3px}.hnav{position:absolute;right:0;top:0;display:flex;gap:8px}.hnav a{border:1px solid rgba(255,255,255,.9);background:linear-gradient(140deg,rgba(255,255,255,.9),rgba(255,255,255,.5));box-shadow:0 8px 20px -10px rgba(0,0,0,.25),inset 0 1px 0 #fff;border-radius:14px;padding:10px 14px;font:600 13.5px var(--f);color:inherit;text-decoration:none}
 </style>
+<style>
+/* inside the case page: only the product, no page around it (?embed) */
+@media(min-width:521px){
+html.embed,html.embed body{background:transparent!important}
+.embed body{padding:0!important}
+.embed .wrap{display:flex;justify-content:center;max-width:none;margin:0;padding:10px 60px 90px}
+.embed .head,.embed .side,.embed .hint{display:none!important}
+.embed .phone{box-shadow:0 40px 60px -24px rgba(20,20,25,.42),0 10px 22px -10px rgba(20,20,25,.25),0 0 0 1px #2a2a2c inset}
+}
+</style>
+<script>if(/[?&]embed\b/.test(location.search))document.documentElement.classList.add('embed')</script>
 </head>
 <body>
 
