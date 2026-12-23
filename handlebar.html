@@ -222,6 +222,7 @@ body{padding:clamp(18px,3.4svh,34px) max(clamp(16px,3vw,48px),env(safe-area-inse
 }
 .embed .wrap{padding:26px clamp(6px,4vw,72px) clamp(44px,6.6vw,96px)}.embed .pod{max-width:none}.embed body{min-height:0}
 @media (min-width:761px){.head>div:first-child{flex:1 1 380px;min-width:0}.chips{flex:none}}
+.pod{cursor:pointer}
 </style>
 <script>if(/[?&]embed\b/.test(location.search))document.documentElement.classList.add('embed')</script>
 
@@ -454,8 +455,8 @@ document.getElementById('keys').addEventListener('click',e=>{const h=e.target.cl
 document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.closest('button,a'))return;const m={'+':'plus','=':'plus','-':'minus',Enter:'sel',' ':'sel',Backspace:'back',Escape:'back',p:'power'}[e.key];
  if(e.key==='ArrowRight'){st.i=(st.i+1)%SC.length;st.mi=0;render();return}if(e.key==='ArrowLeft'){st.i=(st.i-1+SC.length)%SC.length;render();return}if(m){e.preventDefault();key(m)}});
 document.getElementById('wfBtn').onclick=()=>{st.wf=!st.wf;render()};document.getElementById('nightBtn').onclick=()=>{st.night=!st.night;render()};
-document.getElementById('nextBtn').onclick=()=>{st.i=(st.i+1)%SC.length;st.mi=0;render()};
+document.getElementById('nextBtn').onclick=()=>{if(AP.on)return skip();st.i=(st.i+1)%SC.length;st.mi=0;render()};
 const h0=location.hash.slice(1);if(h0&&idx(h0)>=0)st.i=idx(h0);
-if(document.documentElement.classList.contains('embed'))pod.onclick=()=>{clearTimeout(AP.t);AP.on=true;AP.k++;step();};
+const skip=()=>{clearTimeout(AP.t);AP.on=true;AP.k++;step()};pod.onclick=()=>{if(AP.on||document.documentElement.classList.contains('embed'))skip();else document.getElementById('nextBtn').click()};
 render(true);fit();addEventListener('resize',fit);setPlay(false);if(!h0&&!RM)setTimeout(()=>{AP.k=0;setPlay(true);},900);
 </script>
